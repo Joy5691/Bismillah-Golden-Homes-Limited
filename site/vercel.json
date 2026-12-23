@@ -1,0 +1,62 @@
+{
+ "redirects": [
+  {
+   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map)/:f((?!.*og\\.webp$).*)",
+   "destination": "/",
+   "permanent": false,
+   "has": [
+    {
+     "type": "header",
+     "key": "sec-fetch-dest",
+     "value": "document"
+    }
+   ],
+   "missing": [
+    {
+     "type": "header",
+     "key": "user-agent",
+     "value": ".*(Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot).*"
+    }
+   ]
+  },
+  {
+   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map)/:f((?!.*og\\.webp$).*)",
+   "destination": "/",
+   "permanent": false,
+   "has": [
+    {
+     "type": "header",
+     "key": "sec-fetch-site",
+     "value": "cross-site"
+    }
+   ],
+   "missing": [
+    {
+     "type": "header",
+     "key": "user-agent",
+     "value": ".*(Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot).*"
+    }
+   ]
+  },
+  {
+   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map)/:f((?!.*og\\.webp$).*)",
+   "destination": "/",
+   "permanent": false,
+   "missing": [
+    {
+     "type": "header",
+     "key": "user-agent",
+     "value": ".*(Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot).*"
+    },
+    {
+     "type": "header",
+     "key": "sec-fetch-site"
+    },
+    {
+     "type": "header",
+     "key": "referer"
+    }
+   ]
+  }
+ ]
+}

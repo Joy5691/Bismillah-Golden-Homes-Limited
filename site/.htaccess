@@ -1,0 +1,11 @@
+# made by build.mjs from hosting.mjs
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} !(Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot) [NC]
+RewriteCond %{REQUEST_URI} !/og\.webp$
+RewriteCond %{HTTP:Sec-Fetch-Dest} =document [OR]
+RewriteCond %{HTTP:Sec-Fetch-Site} =cross-site [OR]
+RewriteCond %{HTTP:Sec-Fetch-Site}%{HTTP_REFERER} ^$
+RewriteRule ^assets/(film|hero|turn|proj|shots|stage|time|map)/ / [R=302,L]
+</IfModule>
