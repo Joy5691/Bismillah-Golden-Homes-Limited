@@ -28,7 +28,7 @@ export function pages(lang) {
   const sft = v => num(v.toLocaleString('en-IN')) + T(' sft', ' বর্গফুট');
   const tel = p => `<a href="tel:+88${p.replace(/\D/g, '')}">${p}</a>`;
   const list = [];
-  const NAV = [['projects.html', T('Projects', 'প্রকল্প')], ['land-share.html', T('Land shares', 'জমির শেয়ার')], ['development.html', T('Development', 'ডেভেলপমেন্ট')], ['about.html', T('About', 'আমাদের কথা')], ['calculator.html', T('Calculator', 'ক্যালকুলেটর')], ['guides.html', T('Guides', 'গাইড')], ['contact.html', T('Contact', 'যোগাযোগ')]];
+  const NAV = [['projects.html', T('Projects', 'প্রকল্প')], ['land-share.html', T('Land shares', 'জমির শেয়ার')], ['development.html', T('Development', 'ডেভেলপমেন্ট')], ['index.html#housing', T('Housing', 'হাউজিং')], ['index.html#import', T('Import', 'আমদানি')], ['about.html', T('About', 'আমাদের কথা')], ['calculator.html', T('Calculator', 'ক্যালকুলেটর')], ['guides.html', T('Guides', 'গাইড')], ['contact.html', T('Contact', 'যোগাযোগ')]];
 
   function page(file, title, desc, body, o = {}) {
     const deep = file.split('/').length - 1, h = '../'.repeat(deep), a = '../'.repeat(deep + lang), other = lang ? a + file : h + 'bn/' + file;
@@ -79,7 +79,7 @@ ${o.loader ? `<div class="loader" id="loader" aria-hidden="true"><picture class=
 <button class="btn" type="submit">${T('Request a visit', 'ভিজিটের অনুরোধ পাঠান')}${I.go}</button><p class="err" role="alert" hidden></p></form>
 <div class="done" data-done hidden tabindex="-1"><h3>${T('Request ready', 'অনুরোধ তৈরি')}</h3><p>${T('This demo has saved it in the office screen on this device. Send it to the sales team with one tap:', 'এই ডেমো অনুরোধটি এই ডিভাইসের অফিস স্ক্রিনে রেখেছে। এক ক্লিকে সেলস টিমকে পাঠান:')}</p><div class="row"><a class="btn" data-wa target="_blank" rel="noopener">WhatsApp ${I.wa}</a><a class="btn line" data-mail>${T('Email', 'ইমেইল')} ${I.mail}</a></div></div>`;
   const visit = (id, h, p, proj) => `<section class="visit on-dark" id="visit"><div class="wrap visit-g"><div><h2 class="h2" data-split>${h}</h2><p class="lead">${p}</p><ul class="off">${CO.offices.map(o => `<li>${I.pin}<div><b>${L(o.t)}</b><span>${L(o.a)}</span></div></li>`).join('')}</ul></div><div class="card">${form(id, proj)}</div></div></section>`;
-  const { vid, mini, map, pic, duo, reel, site, towers, cards, calc } = parts({ lang, L, T, num, sft, I, btn, img, iconOnly });
+  const { vid, mini, map, pic, duo, reel, site, towers, housing, imports, cards, calc } = parts({ lang, L, T, num, sft, I, btn, img, iconOnly });
   const hour = a => `<section class="hour" id="hour"><div class="hour-pics">${['dawn', 'day', 'dusk', 'night'].map((k, i) => `<picture><source media="(max-aspect-ratio:9/10)" srcset="${a}assets/time/${k}-p.webp"><img src="${a}assets/time/${k}-l.webp" alt="${i ? '' : T('Concept tower shown from dawn to night', 'ভোর থেকে রাত পর্যন্ত টাওয়ারের ধারণাচিত্র')}" loading="lazy" decoding="async" style="opacity:${i === 2 ? 1 : 0}"></picture>`).join('')}</div>
 <div class="wrap hour-t on-dark"><h2 class="h2" data-split>${T('See it at any hour', 'যেকোনো সময়ে দেখুন')}</h2><div class="hour-c"><label for="hr">${T('Time of day', 'দিনের সময়')} <output id="hro">${T('6:20 pm', 'সন্ধ্যা ৬:২০')}</output></label><input type="range" id="hr" min="0" max="300" value="200" step="1"></div></div></section>`;
 
@@ -104,6 +104,9 @@ ${hour(a)}
 
 ${site(a)}
 ${towers(a)}
+
+${housing(a)}
+${imports()}
 
 ${calc()}
 ${visit('home', T('Come and stand on the land', 'আসুন, জমিতে দাঁড়িয়ে দেখুন'), T('Pick a project and a day. We will call to confirm and meet you at the site or at either office.', 'প্রকল্প ও দিন বেছে নিন। আমরা ফোনে নিশ্চিত করব, সাইটে বা অফিসে দেখা হবে।'))}`, { dark: 1, loader: 1, ld: { '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Bismillah Golden Homes Ltd.', email: CO.email, telephone: CO.phones.map(p => '+88' + p.replace('-', '')), address: CO.offices.map(o => ({ '@type': 'PostalAddress', streetAddress: o.a[0], addressCountry: 'BD' })), areaServed: ['Uttara', 'Abdullahpur', 'Tongi'] } });

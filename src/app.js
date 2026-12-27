@@ -123,6 +123,7 @@ let pq = Promise.resolve(); const soon = v => { pq = pq.then(() => quiet(v)).the
 const run = (v, restart) => { if (slow) return Promise.reject(); if (restart && v.currentTime) v.currentTime = 0; return v.play(); };
 const near = (el, f, m = '120% 0px') => { const io = new IntersectionObserver(e => { if (e.at(-1).isIntersecting) { io.disconnect(); f(); } }, { rootMargin: m }); io.observe(el); };
 const whenSeen = (el, inn, out, th = .4) => new IntersectionObserver(e => { const x = e.at(-1); x.isIntersecting && x.intersectionRatio >= th ? inn() : !x.isIntersecting && out?.(); }, { threshold: [0, th] }).observe(el);
+{ const g = $('#goods'); if (g) whenSeen(g, () => g.classList.add('on'), null, .15); }
 const pos = v => v.duration ? v.currentTime / v.duration : 0;
 
 /* ---------- hero ---------- */
