@@ -7,5 +7,5 @@ RewriteCond %{REQUEST_URI} !/og\.webp$
 RewriteCond %{HTTP:Sec-Fetch-Dest} =document [OR]
 RewriteCond %{HTTP:Sec-Fetch-Site} =cross-site [OR]
 RewriteCond %{HTTP:Sec-Fetch-Site}%{HTTP_REFERER} ^$
-RewriteRule ^assets/(film|hero|turn|proj|shots|stage|time|map)/ / [R=302,L]
+RewriteRule ^assets/(film|hero|turn|proj|shots|stage|time|map|goods)/ / [R=302,L]
 </IfModule>

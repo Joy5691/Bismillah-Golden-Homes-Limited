@@ -1,6 +1,6 @@
 // Server rules that guard the pictures and films. Our own pages may load them. Opening one by its address, putting it on another site,
 // or fetching it with a download program leads to the home page instead. Search engines and link previews (Google, Facebook, WhatsApp) may still see them.
-const DIRS = 'film|hero|turn|proj|shots|stage|time|map', BOTS = 'Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot';
+const DIRS = 'film|hero|turn|proj|shots|stage|time|map|goods', BOTS = 'Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Applebot';
 export const refuse = (url, h) => new RegExp(`^/assets/(${DIRS})/`).test(url) && !/\/og\.webp$/.test(url) && !new RegExp(BOTS, 'i').test(h['user-agent'] || '') && (h['sec-fetch-dest'] === 'document' || h['sec-fetch-site'] === 'cross-site' || (!h['sec-fetch-site'] && !h.referer));
 // ordinary web hosting (cPanel, Apache, LiteSpeed)
 export const htaccess = `# made by build.mjs from hosting.mjs

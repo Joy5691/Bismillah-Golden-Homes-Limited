@@ -1,7 +1,7 @@
 {
  "redirects": [
   {
-   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map)/:f((?!.*og\\.webp$).*)",
+   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map|goods)/:f((?!.*og\\.webp$).*)",
    "destination": "/",
    "permanent": false,
    "has": [
@@ -20,7 +20,7 @@
    ]
   },
   {
-   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map)/:f((?!.*og\\.webp$).*)",
+   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map|goods)/:f((?!.*og\\.webp$).*)",
    "destination": "/",
    "permanent": false,
    "has": [
@@ -39,7 +39,7 @@
    ]
   },
   {
-   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map)/:f((?!.*og\\.webp$).*)",
+   "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map|goods)/:f((?!.*og\\.webp$).*)",
    "destination": "/",
    "permanent": false,
    "missing": [

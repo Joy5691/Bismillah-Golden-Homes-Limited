@@ -28,7 +28,7 @@ export function pages(lang) {
   const sft = v => num(v.toLocaleString('en-IN')) + T(' sft', ' বর্গফুট');
   const tel = p => `<a href="tel:+88${p.replace(/\D/g, '')}">${p}</a>`;
   const list = [];
-  const NAV = [['projects.html', T('Projects', 'প্রকল্প')], ['land-share.html', T('Land shares', 'জমির শেয়ার')], ['development.html', T('Development', 'ডেভেলপমেন্ট')], ['index.html#housing', T('Housing', 'হাউজিং')], ['index.html#import', T('Import', 'আমদানি')], ['about.html', T('About', 'আমাদের কথা')], ['calculator.html', T('Calculator', 'ক্যালকুলেটর')], ['guides.html', T('Guides', 'গাইড')], ['contact.html', T('Contact', 'যোগাযোগ')]];
+  const NAV = [['projects.html', T('Projects', 'প্রকল্প')], ['land-share.html', T('Land shares', 'জমির শেয়ার')], ['development.html', T('Development', 'ডেভেলপমেন্ট')], ['housing.html', T('Housing', 'হাউজিং')], ['import.html', T('Import', 'আমদানি')], ['about.html', T('About', 'আমাদের কথা')], ['calculator.html', T('Calculator', 'ক্যালকুলেটর')], ['guides.html', T('Guides', 'গাইড')], ['contact.html', T('Contact', 'যোগাযোগ')]];
 
   function page(file, title, desc, body, o = {}) {
     const deep = file.split('/').length - 1, h = '../'.repeat(deep), a = '../'.repeat(deep + lang), other = lang ? a + file : h + 'bn/' + file;
@@ -105,9 +105,6 @@ ${hour(a)}
 ${site(a)}
 ${towers(a)}
 
-${housing(a)}
-${imports()}
-
 ${calc()}
 ${visit('home', T('Come and stand on the land', 'আসুন, জমিতে দাঁড়িয়ে দেখুন'), T('Pick a project and a day. We will call to confirm and meet you at the site or at either office.', 'প্রকল্প ও দিন বেছে নিন। আমরা ফোনে নিশ্চিত করব, সাইটে বা অফিসে দেখা হবে।'))}`, { dark: 1, loader: 1, ld: { '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: 'Bismillah Golden Homes Ltd.', email: CO.email, telephone: CO.phones.map(p => '+88' + p.replace('-', '')), address: CO.offices.map(o => ({ '@type': 'PostalAddress', streetAddress: o.a[0], addressCountry: 'BD' })), areaServed: ['Uttara', 'Abdullahpur', 'Tongi'] } });
 
@@ -171,6 +168,9 @@ ${visit('abt', T('Meet us in Uttara or Tongi', 'উত্তরা বা টঙ
 ${visit('cal', T('Get the real figures', 'প্রকৃত হিসাব জেনে নিন'), T('Tell us which project you like. We will send its price and payment schedule.', 'কোন প্রকল্প পছন্দ জানান। আমরা মূল্য ও পেমেন্টের সূচি পাঠাব।'))}`);
 
   /* ---------- CAREER ---------- */
+  page('housing.html', T('Housing: Bismillah Golden Homes', 'হাউজিং: বিসমিল্লাহ গোল্ডেন হোমস'), T('Housing by Bismillah Golden Homes. Coming soon.', 'বিসমিল্লাহ গোল্ডেন হোমসের হাউজিং। শিগগির আসছে।'), ({ a }) => housing(a), { dark: 1 });
+  page('import.html', T('Import: lifts, electronics and hardware items', 'আমদানি: লিফট, ইলেকট্রনিকস ও হার্ডওয়্যার সামগ্রী'), T('Bismillah Golden Homes imports lifts, electronics and hardware items. Ask on WhatsApp.', 'বিসমিল্লাহ গোল্ডেন হোমস লিফট, ইলেকট্রনিকস ও হার্ডওয়্যার সামগ্রী আমদানি করে। হোয়াটসঅ্যাপে জানান।'), ({ a }) => imports(a));
+
   page('career.html', T('Careers at Bismillah Golden Homes', 'বিসমিল্লাহ গোল্ডেন হোমসে ক্যারিয়ার'), T('Send your CV to the Uttara office.', 'উত্তরা অফিসে আপনার সিভি পাঠান।'), ({ a }) => `<section class="cover on-dark"><img src="${a}assets/shots/aerial.webp" alt=""><div class="wrap"><h1 class="h1" data-split>${T('Build the next forty with us', 'পরের চল্লিশটি ভবন গড়ুন আমাদের সাথে')}</h1></div></section><section class="wrap nar prose car"><p class="lead">${T('We keep CVs for sales, site engineering, accounts and customer care. There is no open position listed today, but we call when one fits.', 'সেলস, সাইট ইঞ্জিনিয়ারিং, অ্যাকাউন্টস ও কাস্টমার কেয়ারের সিভি আমরা সংরক্ষণ করি। আজ কোনো নির্দিষ্ট পদ খালি নেই, উপযুক্ত সুযোগ হলে আমরা ফোন করব।')}</p><a class="btn" href="mailto:${CO.email}?subject=CV">${T('Email your CV', 'সিভি ইমেইল করুন')}${I.mail}</a></section>`, { dark: 1 });
 
   /* ---------- CONTACT ---------- */

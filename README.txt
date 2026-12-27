@@ -17,6 +17,8 @@ Checks:        "node build.mjs" lists any picture, film or link that is missing
 3D pictures:   the "render" folder holds the 3D models and cameras. "node render/render.mjs stills" (or hero, films, rise, turn)
                draws them again into site/assets. It needs Chrome, ffmpeg and the packages three, sharp and playwright-core (set RENDER_MODULES to their node_modules folder).
 
+Import page:   "node render/goods.mjs" draws the lift, electronics and hardware pictures into site/assets/goods (also needs three-gpu-pathtracer; about 15 minutes; keep the laptop plugged in and awake).
+
 New pictures:  after putting a new picture in site/assets/proj, shots or stage, run "node render/small.mjs". It makes the small copy (-s.webp)
                that small places on a page load, which keeps scrolling smooth. Films are 60 frames per second.
                The ".reel" files are the hero and the 360 views (made by "node render/render.mjs hero" and "turn").
