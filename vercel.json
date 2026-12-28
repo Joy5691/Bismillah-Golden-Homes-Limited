@@ -1,4 +1,7 @@
 {
+ "framework": null,
+ "buildCommand": "npm run build",
+ "outputDirectory": "site",
  "redirects": [
   {
    "source": "/assets/:d(film|hero|turn|proj|shots|stage|time|map|goods)/:f((?!.*og\\.webp$).*)",

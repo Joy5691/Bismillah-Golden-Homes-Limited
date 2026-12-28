@@ -15,6 +15,6 @@ RewriteCond %{HTTP:Sec-Fetch-Site}%{HTTP_REFERER} ^$
 RewriteRule ^assets/(${DIRS})/ / [R=302,L]
 </IfModule>
 `;
-// Vercel
+// Vercel. It reads vercel.json from the top folder of the project, so build.mjs writes it there; the finished pages are in site/.
 const bot = { type: 'header', key: 'user-agent', value: `.*(${BOTS}).*` }, rule = (has, missing = []) => ({ source: `/assets/:d(${DIRS})/:f((?!.*og\\.webp$).*)`, destination: '/', permanent: false, ...(has.length ? { has } : {}), missing: [bot, ...missing] });
-export const vercel = JSON.stringify({ redirects: [rule([{ type: 'header', key: 'sec-fetch-dest', value: 'document' }]), rule([{ type: 'header', key: 'sec-fetch-site', value: 'cross-site' }]), rule([], [{ type: 'header', key: 'sec-fetch-site' }, { type: 'header', key: 'referer' }])] }, null, 1);
+export const vercel = JSON.stringify({ framework: null, buildCommand: 'npm run build', outputDirectory: 'site', redirects: [rule([{ type: 'header', key: 'sec-fetch-dest', value: 'document' }]), rule([{ type: 'header', key: 'sec-fetch-site', value: 'cross-site' }]), rule([], [{ type: 'header', key: 'sec-fetch-site' }, { type: 'header', key: 'referer' }])] }, null, 1);

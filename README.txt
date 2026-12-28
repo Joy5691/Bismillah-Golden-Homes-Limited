@@ -25,4 +25,4 @@ New pictures:  after putting a new picture in site/assets/proj, shots or stage, 
 
 Copy guard:    on a live address the right click menu, the inspector and save shortcuts, and dragging pictures are blocked (src/guard.js).
                It is off on this computer. Add ?lock to an address to try it: http://localhost:4173/?lock
-               hosting.mjs writes site/.htaccess (cPanel hosting) and site/vercel.json (Vercel), which refuse direct picture and film downloads.
+               hosting.mjs writes site/.htaccess (cPanel hosting) and vercel.json (Vercel, in the top folder), which refuse direct picture and film downloads.

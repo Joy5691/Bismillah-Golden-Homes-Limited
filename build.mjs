@@ -26,7 +26,7 @@ for (const lang of [0, 1]) for (const p of pages(lang)) {
 const { ICON } = await import('./src/pages.mjs');
 fs.writeFileSync(path.join(out, 'assets/icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="245 44 384 384"><style>.lg-d{fill:#16565a}.lg-e{fill:#106667}.lg-w{fill:#060606}</style>${ICON}</svg>`);
 fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nDisallow: /office.html\n');
-fs.writeFileSync(path.join(out, '.htaccess'), htaccess); fs.writeFileSync(path.join(out, 'vercel.json'), vercel);
+fs.writeFileSync(path.join(out, '.htaccess'), htaccess); fs.writeFileSync(path.join(out, '../vercel.json'), vercel);
 console.log(`Built ${n} pages into site/`);
 
 // every picture, film and link on every page must exist, so nothing can go out broken
